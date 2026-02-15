@@ -71,13 +71,16 @@ class HijoProdigo :
         
     def ahorrar(self):
         self.dinero += 20
+        print("Guardaste algo de dinero.")
         
     def trabajar(self):
         self.dinero += 15
+        print("Trabajaste duro.")
     
     def reflexionar(self):
         if self.hambre > 40:
             self.arrepentimiento += 10
+            print("Empiezas a arrepentirte de tus decisiones...")
 
 jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
 
@@ -86,23 +89,51 @@ print(f"Dispone de este monto: {jugador.dinero}")
 print(f"Incia con una dignidad de : {jugador.dignidad}")
 print(f"Incia con un hambre de : {jugador.hambre}")                
 
-while jugador.dinero > 0:
-    print("“Sigues viviendo lejos de casa…”")
-    # jugador.dinero -= 10  
-    jugador.gastar_todo() 
-    jugador.reflexionar()
+# usando for para simular cuantos días puedo pasar con los valores iniciales.
+for dia in range(1, 1000):
+    jugador.hambre +=10   #podriamos indicar que cada dia que pasa el hambre va aumentando.
     
-print("El dinero se acabo")              
-print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
-                
-            
-# -----
+    print(f"\n--- Día {dia} ---")
+    print(f"Dinero: {jugador.dinero}")
+    print(f"Dignidad: {jugador.dignidad}")
+    print(f"Hambre: {jugador.hambre}")
+    print(f"Arrepentimiento: {jugador.arrepentimiento}")
+
+    if jugador.dinero <= 0:
+        print("Te has quedado sin dinero.")
+        break
+
+    if jugador.hambre >= 80:
+        print("Has muerto de hambre.")
+        break
+
+    if jugador.arrepentimiento >= 30:
+        print("Decides volver a casa arrepentido.")
+        break
+
+    print("\n¿Qué deseas hacer?")
+    print("1. Gastar en fiestas")
+    print("2. Invertir")
+    print("3. Ahorrar")
+    print("4. Trabajar")
+
 opcion = int(input("Elige una opcion: "))
+
 if opcion == 1:
     jugador.gastar_todo()
 elif opcion == 2:
     jugador.invertir()
 elif opcion == 3:
     jugador.ahorrar()
+elif opcion == 4:
+    jugador.trabajar()
 else:
     print("Esta opcion es invalida")   
+
+jugador.reflexionar()
+
+print("\nFin de la historia.")
+print("Estado final:")
+print(f"Dinero: {jugador.dinero}")
+print(f"Dignidad: {jugador.dignidad}")
+print(f"Arrepentimiento: {jugador.arrepentimiento}")
